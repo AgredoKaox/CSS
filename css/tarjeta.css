@@ -1,11 +1,9 @@
 .card {
-    position: relative;
-    display: flex;
+    position: relative;                       /* ancla de la insignia */
+    display: flex;                            /* Flexbox DENTRO de la tarjeta */
     flex-direction: column;
     gap: var(--espaciado-pequeno);
     height: 100%;
-    flex: 1 1 240px;                               /* crece, se encoge, base 240px */
-    max-width: 360px;                              /* no se estira demasiado */
     min-width: 0;
     padding: var(--espaciado-grande);
     border: 2px solid var(--color-borde-card);
@@ -23,7 +21,7 @@
     display: block;
     width: 100%;
     aspect-ratio: 5 / 3;
-    object-fit: cover;                             /* recorta sin deformar */
+    object-fit: cover;
     border-radius: var(--radio-pequeno);
     transition: transform 0.3s;
 }
@@ -46,7 +44,7 @@
 }
 
 .card__description {
-    flex-grow: 1;                                  /* el resorte: empuja el botón al fondo */
+    flex-grow: 1;                             /* el resorte: empuja el botón al fondo */
     margin: 0;
 }
 
@@ -69,7 +67,7 @@
 }
 
 .card__button {
-    align-self: stretch;                           /* botón a todo el ancho de la tarjeta */
+    align-self: stretch;
 }
 
 /* Insignia por defecto */
@@ -95,9 +93,9 @@
     border-color: var(--color-destacado);
 }
 
-@media (max-width: 800px) {
-    .card {
-        flex-basis: 100%;
-        max-width: none;
+/* Producto estrella: ocupa 2 columnas, solo si caben (evita desbordes en celular) */
+@media (min-width: 900px) {
+    .card--destacada {
+        grid-column: span 2;
     }
 }

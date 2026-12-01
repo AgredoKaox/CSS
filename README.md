@@ -188,3 +188,26 @@ mantienen coherentes los espacios y colores; y Flexbox hace el trabajo de distri
 `flex-direction: column` apila el contenido y `flex-grow: 1` en la descripción actúa
 como un resorte que empuja el botón al fondo, de modo que todos quedan alineados sin
 importar cuánto texto tenga cada tarjeta.
+
+## Hallazgos: Grid CSS Avanzado
+
+### 1. Por qué grid-template-areas hace el código más legible
+Con `grid-template-areas` el layout se dibuja en el propio código: las líneas
+"header header", "sidebar contenido" y "footer footer" muestran la forma de la página
+de un vistazo, sin calcular números de línea. Cada módulo solo declara su zona con
+`grid-area`, y si hay que mover el menú al otro lado, basta cambiar el dibujo en un
+solo lugar.
+
+### 2. La matemática de auto-fit con minmax()
+`repeat(auto-fit, minmax(280px, 1fr))` le dice al navegador que cree tantas columnas
+como quepan con un mínimo de 280px. Divide el ancho disponible entre 280px y se queda
+con la parte entera. El espacio sobrante se reparte entre esas columnas con `1fr`, y
+cuando la pantalla se achica y ya no cabe otra columna, las tarjetas pasan a la
+siguiente fila. Todo esto sin escribir media queries en la vitrina.
+
+### 3. Regla de oro: Grid o Flexbox
+Grid sirve para la estructura en dos dimensiones (filas y columnas a la vez): el
+esqueleto de la página y la vitrina. Flexbox sirve para alinear contenido en una sola
+dimensión dentro de un componente: el menú del header, el footer o el botón anclado al
+fondo de la tarjeta. En el proyecto usé Grid para la macro-arquitectura y Flexbox
+dentro de cada componente.

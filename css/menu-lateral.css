@@ -1,8 +1,9 @@
 .sidebar {
+    grid-area: sidebar;
+    align-self: start;                        /* no se estira hasta el fondo */
     position: sticky;
-    top: var(--espaciado-grande);                  /* se queda visible al bajar */
-    flex: 0 0 260px;
-    display: flex;
+    top: var(--espaciado-grande);
+    display: flex;                            /* Flexbox por dentro */
     flex-direction: column;
     gap: var(--espaciado-grande);
     background-color: var(--color-aside);
@@ -44,8 +45,5 @@
 }
 
 @media (max-width: 800px) {
-    .sidebar {
-        position: static;                          /* en celular no se queda fijo */
-        flex: none;
-    }
+    .sidebar { position: static; }
 }
