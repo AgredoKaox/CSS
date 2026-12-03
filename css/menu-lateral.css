@@ -84,4 +84,18 @@
         padding: var(--espaciado-xs) var(--espaciado-pequeno);
         font-size: 1rem;
     }
+        .sidebar {
+        /* ... */
+        gap: var(--espaciado-pequeno); /* o var(--espaciado-medio) para que no haya tanto espacio con el título */
+    }
+
+    .sidebar__list {
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--espaciado-xs); /* Controla el espacio entre Periféricos, Pantallas, etc. */
+    }
+
+    .sidebar__item {
+        flex: 0 0 auto; /* Evita que crezcan y se estiren verticalmente */
+    }
 }

@@ -66,12 +66,12 @@ a {
 .app-layout {
     display: flex;
     flex-direction: column;
-    gap: var(--espaciado-pequeno);
+    gap: clamp(var(--espaciado-pequeno), 4vw, var(--espaciado-grande));
     min-height: 100vh;
     width: 100%;
     max-width: 100%;
     min-width: 0;
-    padding: var(--espaciado-xs);
+    padding: clamp(8px, 4vw, 64px);
 }
 
 @media (min-width: 768px) {
@@ -83,7 +83,5 @@ a {
             "footer  footer";
         grid-template-rows: auto 1fr auto;
         grid-template-columns: 250px minmax(0, 1fr);
-        gap: var(--espaciado-grande);
-        padding: var(--espaciado-grande) clamp(16px, 4vw, 64px);
     }
 }
