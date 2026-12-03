@@ -3,19 +3,22 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: var(--espaciado-pequeno);
+    gap: clamp(var(--espaciado-xs), 3vw, var(--espaciado-pequeno));
     background-color: var(--color-footer);
-    padding: var(--espaciado-grande);
+    padding: clamp(var(--espaciado-pequeno), 4vw, var(--espaciado-grande));
     border-radius: var(--radio-grande);
 }
 
 .footer__text {
     margin: 0;
+    overflow-wrap: anywhere;
 }
 
 .footer__list {
     display: flex;
+    flex-wrap: wrap;
     gap: var(--espaciado-medio);
+    max-width: 100%;
     list-style: none;
     margin: 0;
     padding: 0;

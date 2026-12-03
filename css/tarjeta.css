@@ -2,10 +2,10 @@
     position: relative;                       /* ancla de la insignia */
     display: flex;                            /* Flexbox DENTRO de la tarjeta */
     flex-direction: column;
-    gap: var(--espaciado-pequeno);
+    gap: clamp(10px, 3vw, var(--espaciado-pequeno));
     height: 100%;
     min-width: 0;
-    padding: var(--espaciado-grande);
+    padding: clamp(var(--espaciado-pequeno), 4vw, var(--espaciado-grande));
     border: 2px solid var(--color-borde-card);
     border-radius: var(--radio-medio);
     background-color: var(--color-superficie);
@@ -15,6 +15,7 @@
 .card__image {
     display: block;
     width: 100%;
+    max-width: 100%;
     aspect-ratio: 5 / 3;
     object-fit: cover;
     border-radius: var(--radio-pequeno);
@@ -22,7 +23,7 @@
 
 .card__title {
     margin: 0;
-    font-size: 1.2rem;
+    font-size: clamp(1rem, 5vw, 1.2rem);
 }
 .card__title::after {
     content: "";
@@ -37,23 +38,26 @@
 .card__description {
     flex-grow: 1;                             /* el resorte: empuja el botón al fondo */
     margin: 0;
+    overflow-wrap: anywhere;
 }
 
 .card__price-wrapper {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: baseline;
+    gap: var(--espaciado-xs) var(--espaciado-pequeno);
 }
 .card__price {
     margin: 0;
     color: var(--color-primario);
-    font-size: 1.5rem;
+    font-size: clamp(1rem, 5vw, 1.5rem);
     font-weight: 700;
 }
 .card__price-old {
     margin: 0;
     color: var(--color-texto-suave);
-    font-size: 0.95rem;
+    font-size: clamp(0.75rem, 3.2vw, 0.95rem);
     text-decoration: line-through;
 }
 
