@@ -2,20 +2,26 @@
     grid-area: contenido;                     /* zona central del esqueleto */
     min-width: 0;                             /* evita desbordes dentro del grid */
     background-color: var(--color-main);
-    padding: clamp(var(--espaciado-pequeno), 4vw, var(--espaciado-grande));
-    border-radius: var(--radio-grande);
+    padding: var(--espaciado-pequeno);
+    border-radius: var(--radio-medio);
     box-shadow: var(--sombra-suave);
 }
 
 .catalog__list {
     display: grid;
     grid-template-columns: 1fr;
-    gap: clamp(var(--espaciado-pequeno), 4vw, var(--espaciado-grande));
+    gap: var(--espaciado-pequeno);
 }
 
 @media (min-width: 768px) {
+    .catalog {
+        padding: var(--espaciado-grande);
+        border-radius: var(--radio-grande);
+    }
+
     .catalog__list {
         grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
         grid-auto-rows: 1fr;
+        gap: var(--espaciado-grande);
     }
 }

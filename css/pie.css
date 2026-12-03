@@ -3,10 +3,10 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: clamp(var(--espaciado-xs), 3vw, var(--espaciado-pequeno));
+    gap: var(--espaciado-xs);
     background-color: var(--color-footer);
-    padding: clamp(var(--espaciado-pequeno), 4vw, var(--espaciado-grande));
-    border-radius: var(--radio-grande);
+    padding: var(--espaciado-pequeno);
+    border-radius: var(--radio-medio);
 }
 
 .footer__text {
@@ -34,5 +34,8 @@
         justify-content: space-around;
         align-items: center;
         flex-wrap: wrap;
+        gap: var(--espaciado-pequeno);
+        padding: var(--espaciado-grande);
+        border-radius: var(--radio-grande);
     }
 }

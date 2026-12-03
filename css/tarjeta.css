@@ -1,11 +1,19 @@
 .card {
     position: relative;                       /* ancla de la insignia */
-    display: flex;                            /* Flexbox DENTRO de la tarjeta */
-    flex-direction: column;
-    gap: clamp(10px, 3vw, var(--espaciado-pequeno));
-    height: 100%;
+    display: grid;
+    grid-template-columns: minmax(64px, 0.6fr) minmax(0, 1.4fr);
+    grid-template-areas:
+        "image title"
+        "image description"
+        "image price"
+        "image button";
+    grid-template-rows: auto 1fr auto auto;
+    align-items: start;
+    column-gap: var(--espaciado-pequeno);
+    row-gap: var(--espaciado-xs);
+    height: auto;
     min-width: 0;
-    padding: clamp(var(--espaciado-pequeno), 4vw, var(--espaciado-grande));
+    padding: var(--espaciado-pequeno);
     border: 2px solid var(--color-borde-card);
     border-radius: var(--radio-medio);
     background-color: var(--color-superficie);
@@ -13,17 +21,21 @@
 }
 
 .card__image {
+    grid-area: image;
+    align-self: center;
     display: block;
     width: 100%;
     max-width: 100%;
-    aspect-ratio: 5 / 3;
+    height: auto;
+    aspect-ratio: 1;
     object-fit: cover;
     border-radius: var(--radio-pequeno);
 }
 
 .card__title {
+    grid-area: title;
     margin: 0;
-    font-size: clamp(1rem, 5vw, 1.2rem);
+    font-size: clamp(0.95rem, 4vw, 1.1rem);
 }
 .card__title::after {
     content: "";
@@ -36,38 +48,47 @@
 }
 
 .card__description {
-    flex-grow: 1;                             /* el resorte: empuja el botón al fondo */
+    grid-area: description;
     margin: 0;
+    font-size: 0.9rem;
     overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
 }
 
 .card__price-wrapper {
+    grid-area: price;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: baseline;
-    gap: var(--espaciado-xs) var(--espaciado-pequeno);
+    gap: var(--espaciado-xs);
 }
 .card__price {
     margin: 0;
     color: var(--color-primario);
-    font-size: clamp(1rem, 5vw, 1.5rem);
+    font-size: clamp(0.9rem, 3.5vw, 1.1rem);
     font-weight: 700;
 }
 .card__price-old {
     margin: 0;
     color: var(--color-texto-suave);
-    font-size: clamp(0.75rem, 3.2vw, 0.95rem);
+    font-size: clamp(0.7rem, 3vw, 0.85rem);
     text-decoration: line-through;
 }
 
 .card__button {
-    align-self: stretch;
+    grid-area: button;
+    justify-self: start;
+    padding: 4px var(--espaciado-pequeno);
+    font-size: 0.85rem;
 }
 
 /* Insignia por defecto */
 .card::after {
-    content: "¡Oferta!";
+    content: "\00A1Oferta!";
     position: absolute;
     top: -12px;
     right: var(--espaciado-pequeno);
@@ -83,4 +104,43 @@
 .card--nuevo::after {
     content: "Nuevo";
     background-color: var(--color-secundario);
+}
+
+@media (min-width: 768px) {
+    .card {
+        display: flex;
+        flex-direction: column;
+        gap: var(--espaciado-pequeno);
+        height: 100%;
+        padding: var(--espaciado-grande);
+    }
+
+    .card__image {
+        align-self: auto;
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 5 / 3;
+    }
+
+    .card__title {
+        font-size: 1.2rem;
+    }
+
+    .card__description {
+        flex-grow: 1;
+        font-size: 1rem;
+        display: block;
+        overflow: visible;
+    }
+
+    .card__price {
+        font-size: 1.5rem;
+    }
+
+    .card__button {
+        align-self: stretch;
+        justify-self: auto;
+        padding: var(--espaciado-xs) var(--espaciado-grande);
+        font-size: 1rem;
+    }
 }

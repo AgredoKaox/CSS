@@ -1,45 +1,51 @@
 .sidebar {
     grid-area: sidebar;
     align-self: start;                        /* no se estira hasta el fondo */
-    display: flex;                            /* Flexbox por dentro */
-    flex-direction: column;
-    gap: clamp(var(--espaciado-pequeno), 4vw, var(--espaciado-grande));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: var(--espaciado-xs);
     width: 100%;
     min-width: 0;
     background-color: var(--color-aside);
-    padding: clamp(var(--espaciado-pequeno), 4vw, var(--espaciado-grande));
-    border-radius: var(--radio-grande);
+    padding: var(--espaciado-pequeno);
+    border-radius: var(--radio-medio);
     box-shadow: var(--sombra-suave);
 }
 
 .sidebar__title {
     margin: 0;
+    font-size: 1rem;
 }
 
 .sidebar__list {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--espaciado-xs) clamp(var(--espaciado-xs), 3vw, var(--espaciado-pequeno));
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--espaciado-xs);
     list-style: none;
     margin: 0;
     padding: 0;
 }
 
 .sidebar__item {
-    flex: 1 1 8rem;
+    flex: 0 1 auto;
     min-width: 0;
 }
 
 .sidebar__link {
     display: block;
     color: var(--color-secundario);
-    padding: var(--espaciado-xs) var(--espaciado-pequeno);
+    padding: 2px 3px;
+    font-size: 0.85rem;
+    white-space: nowrap;
     border-radius: var(--radio-pequeno);
     transition: background-color 0.25s, color 0.25s;
     overflow-wrap: anywhere;
 }
 .sidebar__link::before {
-    content: "• ";
+    content: "\2022\00a0";
 }
 .sidebar__link:hover {
     background-color: var(--color-secundario);
@@ -52,11 +58,30 @@
 
 @media (min-width: 768px) {
     .sidebar {
+        display: flex;
+        flex-direction: column;
         position: sticky;
         top: var(--espaciado-grande);
+        gap: var(--espaciado-grande);
+        padding: var(--espaciado-grande);
+        border-radius: var(--radio-grande);
+    }
+
+    .sidebar__title {
+        font-size: 1.5rem;
     }
 
     .sidebar__list {
         flex-direction: column;
+        align-items: stretch;
+    }
+
+    .sidebar__item {
+        flex: 1 1 8rem;
+    }
+
+    .sidebar__link {
+        padding: var(--espaciado-xs) var(--espaciado-pequeno);
+        font-size: 1rem;
     }
 }
