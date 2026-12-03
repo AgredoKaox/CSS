@@ -57,21 +57,31 @@ body {
     line-height: 1.5;
 }
 
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--espaciado-grande);
+}
+
 a {
     text-decoration: none;
     font-weight: 600;
+}
+
+button {
+    font: inherit;
 }
 
 /* ========== MACRO-ARQUITECTURA (Grid Areas) ========== */
 .app-layout {
     display: flex;
     flex-direction: column;
-    gap: clamp(var(--espaciado-pequeno), 4vw, var(--espaciado-grande));
+    gap: var(--espaciado-pequeno);
     min-height: 100vh;
     width: 100%;
     max-width: 100%;
     min-width: 0;
-    padding: clamp(8px, 4vw, 64px);
+    padding: var(--espaciado-pequeno);
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
 }
 
 @media (min-width: 768px) {
@@ -83,5 +93,9 @@ a {
             "footer  footer";
         grid-template-rows: auto 1fr auto;
         grid-template-columns: 250px minmax(0, 1fr);
+        gap: var(--espaciado-grande);
+        max-width: 1440px;
+        margin-inline: auto;
+        padding: var(--espaciado-grande) clamp(20px, 4vw, 64px);
     }
 }
