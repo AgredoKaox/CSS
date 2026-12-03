@@ -58,7 +58,6 @@
     line-height: 1.4;
     overflow-wrap: anywhere;
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
 }
 
 .card__price-wrapper {
