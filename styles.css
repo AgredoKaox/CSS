@@ -12,7 +12,6 @@
     --color-secundario:   #198754;
     --color-terciario:    #6f42c1;
     --color-acento:       #fd7e14;
-    --color-destacado:    #dc3545;
     --color-borde-card:   #ffc107;
     --color-texto:        #333333;
     --color-texto-suave:  #6c757d;
@@ -65,28 +64,22 @@ a {
 
 /* ========== MACRO-ARQUITECTURA (Grid Areas) ========== */
 .app-layout {
-    display: grid;
-    grid-template-areas:
-        "header  header"
-        "sidebar contenido"
-        "footer  footer";
-    grid-template-rows: auto 1fr auto;        /* el centro empuja al footer */
-    grid-template-columns: 250px 1fr;         /* menú fijo, el resto al catálogo */
+    display: flex;
+    flex-direction: column;
     gap: var(--espaciado-grande);
     min-height: 100vh;
     width: 100%;
     padding: var(--espaciado-grande) clamp(16px, 4vw, 64px);
 }
 
-/* En celular se redibuja el mapa: una sola columna */
-@media (max-width: 800px) {
+@media (min-width: 768px) {
     .app-layout {
+        display: grid;
         grid-template-areas:
-            "header"
-            "contenido"
-            "sidebar"
-            "footer";
-        grid-template-rows: auto 1fr auto auto;
-        grid-template-columns: 1fr;
+            "header  header"
+            "sidebar contenido"
+            "footer  footer";
+        grid-template-rows: auto 1fr auto;
+        grid-template-columns: 250px minmax(0, 1fr);
     }
 }

@@ -1,9 +1,8 @@
 .footer {
     grid-area: footer;
     display: flex;
-    justify-content: space-around;
-    align-items: center;
-    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: flex-start;
     gap: var(--espaciado-pequeno);
     background-color: var(--color-footer);
     padding: var(--espaciado-grande);
@@ -24,4 +23,13 @@
 
 .footer__link {
     color: var(--color-terciario);
+}
+
+@media (min-width: 768px) {
+    .footer {
+        flex-direction: row;
+        justify-content: space-around;
+        align-items: center;
+        flex-wrap: wrap;
+    }
 }

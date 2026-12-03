@@ -10,11 +10,6 @@
     border-radius: var(--radio-medio);
     background-color: var(--color-superficie);
     box-shadow: var(--sombra-suave);
-    transition: transform 0.2s, box-shadow 0.2s;
-}
-.card:hover {
-    transform: translateY(-6px);
-    box-shadow: var(--sombra-fuerte);
 }
 
 .card__image {
@@ -23,10 +18,6 @@
     aspect-ratio: 5 / 3;
     object-fit: cover;
     border-radius: var(--radio-pequeno);
-    transition: transform 0.3s;
-}
-.card:hover .card__image {
-    transform: scale(1.03);
 }
 
 .card__title {
@@ -78,24 +69,14 @@
     right: var(--espaciado-pequeno);
     padding: 2px var(--espaciado-pequeno);
     border-radius: var(--radio-pildora);
-    background-color: var(--color-destacado);
+    background-color: var(--color-acento);
     color: var(--color-superficie);
     font-size: 0.8rem;
     font-weight: 700;
 }
 
-/* Modificadores: después de la base (mismo peso, gana el orden) */
+/* Modificador para identificar productos nuevos */
 .card--nuevo::after {
     content: "Nuevo";
     background-color: var(--color-secundario);
-}
-.card--destacada {
-    border-color: var(--color-destacado);
-}
-
-/* Producto estrella: ocupa 2 columnas, solo si caben (evita desbordes en celular) */
-@media (min-width: 900px) {
-    .card--destacada {
-        grid-column: span 2;
-    }
 }

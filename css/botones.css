@@ -9,8 +9,7 @@
     transition: background-color 0.25s, color 0.25s, transform 0.1s;
 }
 
-/* Modificadores: solo cambian la variable local */
-.btn--destacado  { --btn-color: var(--color-destacado); }
+/* Modificador secundario: solo cambia la variable local */
 .btn--secundario { --btn-color: var(--color-secundario); }
 
 .btn:hover {
