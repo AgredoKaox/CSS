@@ -1,6 +1,6 @@
 .sidebar {
     grid-area: sidebar;
-    align-self: start;
+    align-self: stretch;
     min-width: 0;
 }
 
@@ -34,10 +34,6 @@
     color: var(--color-secundario);
     font-size: 1.25rem;
     font-weight: 400;
-}
-
-.sidebar__panel[open] .sidebar__title::after {
-    content: "\2212";
 }
 
 .sidebar__list {

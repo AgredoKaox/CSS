@@ -18,21 +18,21 @@
             <ul class="header__list">
                 <li class="header__item"><a href="#inicio" class="header__link">Inicio</a></li>
                 <li class="header__item"><a href="#catalogo" class="header__link">Catálogo</a></li>
-                <li class="header__item"><a href="#ofertas" class="header__link">Ofertas</a></li>
+                <li class="header__item"><a href="#producto-teclado" class="header__link">Ofertas</a></li>
                 <li class="header__item"><a href="#contacto" class="header__link">Contacto</a></li>
             </ul>
         </nav>
     </header>
 
-    <aside class="sidebar" id="filtros" aria-label="Filtros de productos">
-        <details class="sidebar__panel">
-            <summary class="sidebar__title">Filtros por categoría</summary>
+    <aside class="sidebar" id="categorias">
+        <nav class="sidebar__panel" aria-label="Categorías de productos">
+            <h2 class="sidebar__title">Categorías</h2>
             <ul class="sidebar__list">
-                <li class="sidebar__item"><a href="#catalogo" class="sidebar__link">Periféricos</a></li>
-                <li class="sidebar__item"><a href="#catalogo" class="sidebar__link">Pantallas</a></li>
-                <li class="sidebar__item"><a href="#catalogo" class="sidebar__link">Audio</a></li>
+                <li class="sidebar__item"><a href="#producto-teclado" class="sidebar__link">Periféricos</a></li>
+                <li class="sidebar__item"><a href="#producto-monitor" class="sidebar__link">Pantallas</a></li>
+                <li class="sidebar__item"><a href="#producto-audifonos" class="sidebar__link">Audio</a></li>
             </ul>
-        </details>
+        </nav>
     </aside>
 
     <main class="catalog" id="catalogo">
@@ -45,16 +45,7 @@
         </div>
         <section class="catalog__list">
 
-            <article class="card" id="ofertas">
-                <details class="card__menu">
-                    <summary class="card__menu-trigger" aria-label="Más opciones para Teclado mecánico">
-                        <span aria-hidden="true">•••</span>
-                    </summary>
-                    <div class="card__menu-panel">
-                        <button class="card__menu-action" type="button" data-card-action="copy">Copiar nombre</button>
-                        <button class="card__menu-action" type="button" data-card-action="share">Compartir producto</button>
-                    </div>
-                </details>
+            <article class="card" id="producto-teclado">
                 <img class="card__image" src="img/teclado.jpg" alt="Teclado mecánico con teclas retroiluminadas">
                 <h2 class="card__title">Teclado mecánico</h2>
                 <p class="card__description">Teclado con switches rojos y retroiluminación.</p>
@@ -66,15 +57,6 @@
             </article>
 
             <article class="card card--nuevo" id="producto-mouse">
-                <details class="card__menu">
-                    <summary class="card__menu-trigger" aria-label="Más opciones para Mouse inalámbrico">
-                        <span aria-hidden="true">•••</span>
-                    </summary>
-                    <div class="card__menu-panel">
-                        <button class="card__menu-action" type="button" data-card-action="copy">Copiar nombre</button>
-                        <button class="card__menu-action" type="button" data-card-action="share">Compartir producto</button>
-                    </div>
-                </details>
                 <img class="card__image" src="img/mouse.jpg" alt="Mouse inalámbrico ergonómico">
                 <h2 class="card__title">Mouse inalámbrico</h2>
                 <p class="card__description">Mouse ergonómico con sensor óptico de alta precisión, batería de larga duración y conexión estable en cualquier superficie.</p>
@@ -86,15 +68,6 @@
             </article>
 
             <article class="card" id="producto-monitor">
-                <details class="card__menu">
-                    <summary class="card__menu-trigger" aria-label="Más opciones para Monitor 24 pulgadas">
-                        <span aria-hidden="true">•••</span>
-                    </summary>
-                    <div class="card__menu-panel">
-                        <button class="card__menu-action" type="button" data-card-action="copy">Copiar nombre</button>
-                        <button class="card__menu-action" type="button" data-card-action="share">Compartir producto</button>
-                    </div>
-                </details>
                 <img class="card__image" src="img/monitor.jpg" alt="Monitor Full HD de 24 pulgadas">
                 <h2 class="card__title">Monitor 24"</h2>
                 <p class="card__description">Pantalla Full HD con panel IPS.</p>
@@ -106,15 +79,6 @@
             </article>
 
             <article class="card card--nuevo" id="producto-audifonos">
-                <details class="card__menu">
-                    <summary class="card__menu-trigger" aria-label="Más opciones para Audífonos">
-                        <span aria-hidden="true">•••</span>
-                    </summary>
-                    <div class="card__menu-panel">
-                        <button class="card__menu-action" type="button" data-card-action="copy">Copiar nombre</button>
-                        <button class="card__menu-action" type="button" data-card-action="share">Compartir producto</button>
-                    </div>
-                </details>
                 <img class="card__image" src="img/audifonos.jpg" alt="Audífonos con cancelación de ruido">
                 <h2 class="card__title">Audífonos</h2>
                 <p class="card__description">Audífonos con cancelación de ruido y micrófono.</p>
@@ -151,12 +115,12 @@
             </svg>
             <span>Catálogo</span>
         </a>
-        <a class="mobile-nav__link" href="#filtros" data-open-filters>
+        <a class="mobile-nav__link" href="#categorias">
             <svg class="mobile-nav__icon" aria-hidden="true" viewBox="0 0 24 24">
                 <path d="M4 6h16M7 12h10m-7 6h4"/>
                 <circle cx="8" cy="6" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="11" cy="18" r="1.5"/>
             </svg>
-            <span>Filtros</span>
+            <span>Categorías</span>
         </a>
         <a class="mobile-nav__link" href="#contacto">
             <svg class="mobile-nav__icon" aria-hidden="true" viewBox="0 0 24 24">
@@ -165,9 +129,6 @@
             <span>Contacto</span>
         </a>
     </nav>
-    <div class="app-toast" role="status" aria-live="polite"></div>
-
 </div>
-<script src="js/app.js" defer></script>
 </body>
 </html>
